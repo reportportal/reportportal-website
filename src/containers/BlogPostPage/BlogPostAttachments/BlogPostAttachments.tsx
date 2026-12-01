@@ -25,10 +25,16 @@ export const BlogPostAttachments: FC<BlogPostAttachmentsProps> = ({ attachments 
         {attachments.map(attachment => {
           const { contentful_id: id, title, description, file } = attachment;
           const fileName = file?.fileName || '';
+          const ext = getFileExtension(fileName, file?.contentType);
           const downloadFileName = getDownloadFileName(title || description, fileName);
           const downloadUrl = getDownloadUrl(file?.url, downloadFileName);
-          const displayName = title || description || fileName || 'Download attachment';
-          const ext = getFileExtension(fileName, file?.contentType);
+
+          if (!downloadUrl) {
+            return null;
+          }
+
+          const fallbackName = ext !== 'FILE' ? `${ext} Attachment` : 'Attachment';
+          const displayName = title || description || fileName || fallbackName;
           const size = formatFileSize(file?.details?.size);
           const metaParts = [ext, size].filter(Boolean).join(' • ');
 

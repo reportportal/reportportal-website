@@ -47,6 +47,18 @@
       }
     }
 
+    &:focus-visible {
+      border-color: var(--color-primary-500);
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+      background-color: var(--bg-grey2);
+
+      .blog-post-attachments__item-action {
+        transform: translateY(2px);
+        color: var(--color-primary-700);
+      }
+    }
+
     &-badge {
       display: flex;
       flex-shrink: 0;

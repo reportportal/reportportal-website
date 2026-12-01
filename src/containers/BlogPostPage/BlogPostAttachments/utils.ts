@@ -8,8 +8,11 @@ export const formatFileSize = (bytes?: number): string => {
   if (bytes < 1024 * 1024) {
     return `${(bytes / 1024).toFixed(1)} KB`;
   }
+  if (bytes < 1024 * 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
 };
 
 export const getFileExtension = (fileName?: string, contentType?: string): string => {
@@ -49,9 +52,17 @@ export const getDownloadUrl = (url?: string, downloadFileName?: string): string 
     return baseUrl;
   }
 
-  const disposition = downloadFileName
-    ? `attachment; filename="${downloadFileName}"`
-    : 'attachment';
+  const filename = downloadFileName || 'attachment';
+  const isAscii = /^[\x20-\x7E]+$/.test(filename);
+
+  let disposition = 'attachment';
+  if (isAscii) {
+    disposition += `; filename="${filename}"`;
+  } else {
+    const encoded = encodeURIComponent(filename);
+    disposition += `; filename*=UTF-8''${encoded}; filename="attachment"`;
+  }
+
   const param = `response-content-disposition=${encodeURIComponent(disposition)}`;
   const separator = baseUrl.includes('?') ? '&' : '?';
 
