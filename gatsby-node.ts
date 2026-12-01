@@ -415,6 +415,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
   actions.createTypes(`
     type ContentfulBlogPost implements Node {
       searchIndex: String
+      attachments: [ContentfulAsset] @link(by: "id", from: "attachments___NODE")
     }
   `);
 };
