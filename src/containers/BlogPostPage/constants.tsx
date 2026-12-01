@@ -4,6 +4,9 @@ import { GatsbyImage } from 'gatsby-plugin-image';
 import { BLOCKS, INLINES, MARKS } from '@contentful/rich-text-types';
 import { Link } from '@app/components/Link';
 import { CopyToClipboardButton } from '@app/components/CopyToClipboardButton';
+import DownloadIcon from '@app/svg/download.inline.svg';
+
+import { getDownloadFileName, getDownloadUrl } from './BlogPostAttachments/utils';
 
 export const OPTIONS = {
   renderMark: {
@@ -17,12 +20,59 @@ export const OPTIONS = {
   },
   renderNode: {
     [BLOCKS.EMBEDDED_ASSET]: node => {
-      const { gatsbyImageData, description } = node.data.target;
+      const target = node.data?.target;
+      if (!target) {
+        return null;
+      }
+
+      const { gatsbyImageData, description, title, file } = target;
+
+      if (gatsbyImageData) {
+        return (
+          <div className="blog-post-page__gatsby-image">
+            <GatsbyImage image={gatsbyImageData} alt={description || title || ''} />
+          </div>
+        );
+      }
+
+      const fileName = file?.fileName || '';
+      const downloadFileName = getDownloadFileName(title || description, fileName);
+      const downloadUrl = getDownloadUrl(file?.url, downloadFileName);
+      const displayName = title || description || fileName || 'Download attachment';
+
+      if (!downloadUrl) {
+        return null;
+      }
 
       return (
-        <div className="blog-post-page__gatsby-image">
-          <GatsbyImage image={gatsbyImageData} alt={description} />
+        <div className="blog-post-page__embedded-file">
+          <Link
+            to={downloadUrl}
+            download={downloadFileName}
+            target="_blank"
+            className="blog-post-page__file-link"
+          >
+            <DownloadIcon className="blog-post-page__file-link-icon" />
+            <span>{displayName}</span>
+          </Link>
         </div>
+      );
+    },
+    [INLINES.ASSET_HYPERLINK]: (node, children) => {
+      const target = node.data?.target;
+      const fileName = target?.file?.fileName || '';
+      const downloadFileName = getDownloadFileName(target?.title || target?.description, fileName);
+      const downloadUrl = getDownloadUrl(target?.file?.url, downloadFileName);
+
+      return (
+        <Link
+          to={downloadUrl}
+          download={downloadFileName}
+          target="_blank"
+          className="blog-post-page__hyperlink"
+        >
+          {children || target?.title || target?.file?.fileName || 'Download attachment'}
+        </Link>
       );
     },
     [BLOCKS.HEADING_2]: (node, children) => (

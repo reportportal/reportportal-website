@@ -49,7 +49,8 @@
 - [Moving logs from PostgreSQL to Elastic](https://reportportal.io/blog/double-entry-in-5.7.2/): Discover why we utilize ElasticSearch and Data Streams, and explore the benefits they offer to users.
 - [New approach to versions naming](https://reportportal.io/blog/new-approach-to-versions-naming/): We've opted to revisit our versioning models and release flow, aiming to provide greater flexibility in feature delivery for our test automation reporting dashboard.
 - [Performance improvements in 5.7.3](https://reportportal.io/blog/performance-improvements-in-5-7-3/): Discover some performance optimizations included in version 5.7.3.
-- [Quick Start Guide](https://reportportal.io/blog/quick-start-guide/): Easy ReportPortal onboarding — explore features, integrate automated tests, defect triage, and visualize real-time QA trends.
+- [Quick Start Guide](https://reportportal.io/blog/quick-start-guide/): Explore ReportPortal 26.1, from test case management and test plans to manual, automated, and AI-powered testing analytics.
+- [Quick Start Guide](https://reportportal.io/blog/quick-start-guide-legacy/): Easy ReportPortal onboarding — explore features, integrate automated tests, defect triage, and visualize real-time QA trends.
 - [Refocusing ReportPortal: investing in core automation value](https://reportportal.io/blog/refocusing-reportportal-investing-in-core-automation-value/): New in our test results dashboard: free TMS, scalable Organizations, and a shift in enterprise authentication features.
 - [Report test results in real time to Slack](https://reportportal.io/blog/report-test-results-in-real-time-to-slack/): Streamline your test automation dashboard with real-time Slack notifications.
 - [Reporting API Response Time](https://reportportal.io/blog/reporting-api-response-time/): Improve ReportPortal reporting speed with tips to reduce delays and boost API performance in our test reporting tool.

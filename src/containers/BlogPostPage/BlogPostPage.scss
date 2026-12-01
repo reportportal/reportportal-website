@@ -351,6 +351,29 @@
     margin-bottom: 64px;
   }
 
+  &__embedded-file {
+    margin: 24px 0;
+  }
+
+  &__file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-primary-600);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      color: var(--color-primary-500);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
   &__code-block {
     position: relative;
 
