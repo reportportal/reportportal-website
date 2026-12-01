@@ -1,8 +1,8 @@
-import React, { FC, ReactNode, MouseEvent, HTMLAttributes } from 'react';
+import React, { FC, ReactNode, MouseEvent, AnchorHTMLAttributes } from 'react';
 import { Link as GatsbyLink } from 'gatsby';
 import { isAbsoluteURL, DOCUMENTATION_URL } from '@app/utils';
 
-export interface LinkProps extends HTMLAttributes<HTMLAnchorElement> {
+export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
   to: string;
   className?: string;
