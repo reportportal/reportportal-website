@@ -223,6 +223,11 @@
         },
         {
           "title": "Quick Start Guide",
+          "url": "https://reportportal.io/blog/quick-start-guide/",
+          "description": "Explore ReportPortal 26.1, from test case management and test plans to manual, automated, and AI-powered testing analytics."
+        },
+        {
+          "title": "Quick Start Guide",
           "url": "https://reportportal.io/blog/quick-start-guide-legacy/",
           "description": "Easy ReportPortal onboarding — explore features, integrate automated tests, defect triage, and visualize real-time QA trends."
         },
