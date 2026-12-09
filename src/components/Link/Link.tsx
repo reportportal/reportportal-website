@@ -1,8 +1,8 @@
-import React, { FC, ReactNode, MouseEvent, HTMLAttributes } from 'react';
+import React, { FC, ReactNode, MouseEvent, AnchorHTMLAttributes } from 'react';
 import { Link as GatsbyLink } from 'gatsby';
 import { isAbsoluteURL, DOCUMENTATION_URL } from '@app/utils';
 
-export interface LinkProps extends HTMLAttributes<HTMLAnchorElement> {
+export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
   to: string;
   className?: string;
@@ -56,7 +56,10 @@ export const Link: FC<LinkProps> = ({
   }
 
   // https://DOCUMENTATION_URL is the way to define DOCUMENTATION_URL in Contentful
-  const href = to.replace('https://DOCUMENTATION_URL', DOCUMENTATION_URL);
+  const href = to
+    .replace('https://DOCUMENTATION_URL', DOCUMENTATION_URL)
+    .replace('/docs/FAQ/', '/docs/references/FAQ/')
+    .replace(/\/docs\/FAQ$/, '/docs/references/FAQ/');
 
   return (
     // eslint-disable-next-line react/jsx-no-target-blank

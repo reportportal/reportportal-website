@@ -4,7 +4,7 @@ import {
   ContentfulRichTextGatsbyReference,
   RenderRichTextData,
 } from 'gatsby-source-contentful/rich-text';
-import { BlogPostPage } from '@app/containers/BlogPostPage';
+import { BlogPostPage, BlogAttachmentDto } from '@app/containers/BlogPostPage';
 import { Layout, Seo } from '@app/components/Layout';
 import { BREADCRUMBS, JsonLd, articleSchema } from '@app/components/StructuredData';
 import { SITE_URL } from '@app/components/StructuredData/constants';
@@ -27,15 +27,16 @@ interface DataProps {
         url: string;
       };
     };
+    attachments?: BlogAttachmentDto[];
   };
 }
 
 const BlogPostTemplate: FC<PageProps<DataProps>> = ({ data }) => {
-  const { industry, title, author, date, articleBody } = data.contentfulBlogPost;
+  const { industry, title, author, date, articleBody, attachments } = data.contentfulBlogPost;
 
   return (
     <Layout>
-      <BlogPostPage {...{ industry, title, author, date, articleBody }} />
+      <BlogPostPage {...{ industry, title, author, date, articleBody, attachments }} />
     </Layout>
   );
 };
@@ -63,6 +64,19 @@ export const pageQuery = graphql`
       isoDate: date(formatString: "YYYY-MM-DD")
       updatedAt(formatString: "YYYY-MM-DD")
       author
+      attachments {
+        contentful_id
+        title
+        description
+        file {
+          url
+          fileName
+          contentType
+          details {
+            size
+          }
+        }
+      }
       articleBody {
         raw
         references {
@@ -70,7 +84,16 @@ export const pageQuery = graphql`
             contentful_id
             __typename
             gatsbyImageData
+            title
             description
+            file {
+              url
+              fileName
+              contentType
+              details {
+                size
+              }
+            }
           }
         }
       }

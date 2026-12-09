@@ -14,6 +14,8 @@ import ArrowLeft from './icons/arrow-left.svg';
 import User from './icons/user.svg';
 import Calendar from './icons/calendar.svg';
 import { OPTIONS } from './constants';
+import { BlogPostAttachments } from './BlogPostAttachments';
+import { BlogAttachmentDto } from './types';
 
 import './BlogPostPage.scss';
 
@@ -25,6 +27,7 @@ interface BlogPostPageProps {
   title?: {
     title: string;
   };
+  attachments?: BlogAttachmentDto[] | null;
 }
 
 const isFromBlogList = (): boolean => {
@@ -43,6 +46,7 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
   author,
   date,
   articleBody,
+  attachments,
 }) => {
   useHighlight();
 
@@ -94,6 +98,7 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
       </div>
       <div className="blog-post-page__container container">
         {articleBody?.raw && renderRichText(articleBody, OPTIONS)}
+        {Boolean(attachments?.length) && <BlogPostAttachments attachments={attachments!} />}
       </div>
       <SubscriptionBanner />
     </>

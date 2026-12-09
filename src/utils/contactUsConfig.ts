@@ -1,9 +1,10 @@
 import { kebabCase } from 'lodash';
 
+import { CONTACT_US_GENERAL_PATH } from './constants';
 import { ContactUsBaseConfig, PlanType } from './types';
 
-const SALESFORCE_SOURCE_NAME = 'ReportPortalSource';
-const LEAD_SOURCE = 'lead_source';
+export const SALESFORCE_SOURCE_NAME = 'ReportPortalSource';
+export const LEAD_SOURCE = 'lead_source';
 const servicePackagesAndAcceleratorsPlans = ['Silver', 'Gold', 'Platinum'];
 const availableOptions: PlanType[] = ['quarterly', 'yearly'];
 
@@ -37,19 +38,19 @@ const createConfig = ({
 
 const createStartupPlanBaseConfig = (planType: PlanType) => ({
   id: '[SaaS] Startup Plan',
-  options: [{ name: LEAD_SOURCE, value: 'RP SaaS' }],
+  options: [{ name: LEAD_SOURCE, value: 'RP Startup Plan' }],
   planType,
 });
 
 const createBusinessPlanBaseConfig = (planType: PlanType) => ({
   id: '[SaaS] Business Plan',
-  options: [{ name: LEAD_SOURCE, value: 'RP SaaS' }],
+  options: [{ name: LEAD_SOURCE, value: 'RP Business Plan' }],
   planType,
 });
 
 const createEnterprisePlanBaseConfig = () => ({
   id: '[SaaS] Enterprise Plan',
-  options: [{ name: LEAD_SOURCE, value: 'RP SaaS' }],
+  options: [{ name: LEAD_SOURCE, value: 'RP Enterprise Plan' }],
 });
 
 const createContactUsConfig = ({ salesforceSourceName, leadSource, url }) => ({
@@ -136,25 +137,13 @@ export const contactUsBaseConfigs: ContactUsBaseConfig[] = [
     {
       id: `[Service Packages] ${plan}`,
       options: [
-        { name: LEAD_SOURCE, value: 'RP Service' },
+        { name: LEAD_SOURCE, value: `RP ${plan} Package` },
         {
           name: SALESFORCE_SOURCE_NAME,
           value: `Landing page / Service Packages / Request Support "${plan} Package"`,
         },
       ],
       url: `/contact-us/service-packages/${kebabCase(plan)}`,
-      planType: 'yearly',
-    },
-    {
-      id: `[Service Packages] ${plan}`,
-      options: [
-        { name: LEAD_SOURCE, value: 'RP Service' },
-        {
-          name: SALESFORCE_SOURCE_NAME,
-          value: `Landing page / Service Packages / Compare Plan / Request Support "${plan} Plan"`,
-        },
-      ],
-      url: `/contact-us/service-packages/compare/${kebabCase(plan)}`,
       planType: 'yearly',
     },
     createConfig({
@@ -236,20 +225,8 @@ export const contactUsBaseConfigs: ContactUsBaseConfig[] = [
   createContactUsConfig({
     salesforceSourceName: 'General',
     leadSource: 'RP General',
-    url: '/contact-us/general',
+    url: CONTACT_US_GENERAL_PATH,
   }),
-  {
-    id: '[Service Packages]',
-    url: '/contact-us/service-packages',
-    options: [
-      {
-        name: SALESFORCE_SOURCE_NAME,
-        value: 'Landing page / Service Packages / Interest in Support Packages',
-      },
-      { name: LEAD_SOURCE, value: 'RP Service' },
-    ],
-    isDiscussFieldShown: false,
-  },
   createContactUsConfig({
     salesforceSourceName: 'RP Community',
     leadSource: 'RP Community',
@@ -257,17 +234,17 @@ export const contactUsBaseConfigs: ContactUsBaseConfig[] = [
   }),
   createContactUsConfig({
     salesforceSourceName: 'Sponsorship Program / Individual',
-    leadSource: 'RP Sponsorship Program',
+    leadSource: 'RP Sponsorship',
     url: '/contact-us/sponsorship-program/individual',
   }),
   createContactUsConfig({
     salesforceSourceName: 'Sponsorship Program / Business',
-    leadSource: 'RP Sponsorship Program',
+    leadSource: 'RP Sponsorship',
     url: '/contact-us/sponsorship-program/business',
   }),
   createContactUsConfig({
     salesforceSourceName: 'Sponsorship Program / Business / Diamond',
-    leadSource: 'RP Sponsorship Program',
+    leadSource: 'RP Sponsorship',
     url: '/contact-us/sponsorship-program/business/diamond',
   }),
   createContactUsConfig({

@@ -37,6 +37,11 @@
           "description": "Enhance your testing process by utilizing our on-demand automation tools, infrastructure, hardware, and expert resources."
         },
         {
+          "title": "Test Management System — ReportPortal",
+          "url": "https://reportportal.io/test-management/",
+          "description": "Plan, design, and execute tests inside ReportPortal. A unified Test Management System with Test Case Library, Milestones, Test Plans, and Manual Executions."
+        },
+        {
           "title": "Testing as a Service",
           "url": "https://reportportal.io/testing-as-a-service/",
           "description": "Optimize your testing costs with our on-demand software, hardware, and expert resources."
@@ -219,6 +224,11 @@
         {
           "title": "Quick Start Guide",
           "url": "https://reportportal.io/blog/quick-start-guide/",
+          "description": "Explore ReportPortal 26.1, from test case management and test plans to manual, automated, and AI-powered testing analytics."
+        },
+        {
+          "title": "Quick Start Guide",
+          "url": "https://reportportal.io/blog/quick-start-guide-legacy/",
           "description": "Easy ReportPortal onboarding — explore features, integrate automated tests, defect triage, and visualize real-time QA trends."
         },
         {
@@ -370,6 +380,11 @@
           "title": "Trends in automated testing in 2023",
           "url": "https://reportportal.io/blog/trends-in-automated-testing-in-2023/",
           "description": "Stay informed and optimize your testing processes by reading our article on the dynamic and evolving trends in automated testing."
+        },
+        {
+          "title": "Unique Error Analysis: group repeated test failures",
+          "url": "https://reportportal.io/blog/unique-error-analysis-group-repeated-test-failures/",
+          "description": "Learn how ReportPortal Unique Error Analysis groups matching error logs, supports test failure triage, and identifies new errors with Quality Gates."
         }
       ]
     },
