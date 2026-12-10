@@ -314,8 +314,8 @@ export const FRAMEWORK_ICONS_OTHER = [
   },
   {
     icon: ginkgo,
-    badge: true,
-    href: 'https://github.com/That-geeky-shree/report-portal-go/blob/main/agent-go-ginkgo/README.md',
+    badge: false,
+    href: 'https://github.com/reportportal/agent-go-ginkgo#readme',
   },
 ];
 
