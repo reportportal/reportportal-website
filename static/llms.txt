@@ -16,7 +16,6 @@
 ## Blog
 
 - [Blog](https://reportportal.io/blog/): Stay informed by reading ReportPortal's updates, news, and technology articles.
-- [AI QA Engineer Skills: Why the QA System Still Matters](https://reportportal.io/blog/ai-qa-engineer-skills-quality-system/): See what employers expect from modern QA engineers and how ReportPortal connects AI-driven testing.
 - [All your test results, one place: smarter reporting across tools](https://reportportal.io/blog/all-your-test-results-one-place-smarter-reporting-across-tools/): Test Reporting: how to analyze results from multiple frameworks in one place with our test reporting tool.
 - [Auto-Analysis feature: best practices](https://reportportal.io/blog/auto-analysis-feature-best-practices/): Learn to optimize test results, streamline testing processes and enhance software quality with our test reporting tool.
 - [Automation testing vs manual testing](https://reportportal.io/blog/automation-testing-vs-manual-testing/): Manual vs. automation testing: key differences, pros. How to optimize your continuous testing with our test automation results dashboard.
