@@ -17,5 +17,5 @@ export const BREADCRUMBS = {
   installation: { name: 'Installation', path: '/installation/' },
   pricing: { name: 'Pricing', path: '/pricing/saas/' },
   pricingSaas: { name: 'SaaS', path: '/pricing/saas/' },
-  pricingOnPremises: { name: 'On-Premises', path: '/pricing/on-premises/' },
+  pricingOnPremises: { name: 'On-Premises', path: '/pricing/service-packages/' },
 };
