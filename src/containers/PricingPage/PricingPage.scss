@@ -1,0 +1,268 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+$tier-ids: '1m', '5m', '20m', 'custom';
+
+.pricing-page {
+  // Tiered values: every tier is in the HTML, only the selected one is shown.
+  @each $tier in $tier-ids {
+    &[data-tier='#{$tier}'] [data-tier-value]:not([data-tier-value='#{$tier}']) {
+      display: none;
+    }
+  }
+
+  &__hero {
+    position: relative;
+    margin-top: calc(-1 * var(--header-height));
+    padding: calc(var(--header-height) + 40px) 16px 112px;
+    background: url('../../components/PricingHero/assets/bg.svg') no-repeat center / cover;
+    text-align: center;
+    color: var(--white);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      padding-top: calc(var(--header-height) + 56px);
+      padding-bottom: 120px;
+    }
+  }
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('large');
+
+    margin: 0;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('x3-large');
+    }
+  }
+
+  &__subtitle {
+    @include m.font-noto-sans();
+    @include m.font-scale('base');
+
+    margin: 8px 0 0;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('medium');
+    }
+  }
+
+  // Segmented control on phones, folder tabs from tablet up.
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 720px;
+    margin: 28px auto 0;
+    border-radius: 12px;
+    padding: 4px;
+    background: var(--white-40);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      gap: 0;
+      margin-top: 36px;
+      border-radius: 0;
+      padding: 0;
+      background: none;
+    }
+  }
+
+  &__tab {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    padding: 6px 4px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('base');
+
+      min-height: 64px;
+      border-radius: 10px 10px 0 0;
+      padding: 12px 20px;
+      background: var(--white-40);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: var(--white);
+      color: var(--color-primary-700);
+
+      @include m.breakpoint(v.$tablet-sm-exact) {
+        background: var(--white);
+      }
+    }
+  }
+
+  &__tab-hint {
+    @include m.font-noto-sans();
+    @include m.font-scale('s-small');
+
+    display: none;
+    opacity: 0.85;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('x-small');
+
+      display: block;
+    }
+  }
+
+  &__panel {
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // The white sheet that overlaps the hero, like the tab's page. From tablet up
+  // it starts exactly where the folder tabs end (the hero's bottom padding), so
+  // the active tab joins the sheet with no gap.
+  &__sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: var(--size-max-width);
+    margin: -88px 16px 0;
+    border-radius: 18px;
+    padding: 20px 16px 24px;
+    box-shadow: var(--shadow-raised);
+    background: var(--white);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      margin: -120px 24px 0;
+      padding: 24px;
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      margin: -120px auto 0;
+      border-radius: 0 0 18px 18px;
+      padding: 24px 32px 32px;
+    }
+  }
+
+  &__intro {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    margin: 0;
+    text-align: center;
+    color: var(--text-grey);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('base');
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      &--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      gap: 20px;
+    }
+
+    // Three cards: they wrap 2 + 1 at 768px (the third fills the row) and sit
+    // side by side once each card can be at least 280px wide.
+    &--3 {
+      display: flex;
+      flex-wrap: wrap;
+
+      > * {
+        flex: 1 1 280px;
+      }
+    }
+  }
+
+  &__cross-sell {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: var(--bg-grey2);
+    color: var(--text-primary);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+  }
+
+  &__cross-cta {
+    flex: none;
+    min-height: 44px;
+
+    &.btn {
+      @include m.font-scale('small');
+    }
+  }
+
+  &__section {
+    padding-top: 48px;
+
+    @include m.breakpoint(v.$desktop-sm) {
+      padding-top: 64px;
+    }
+  }
+
+  &__trust {
+    margin-top: 80px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    background: var(--gradient-light-grey);
+
+    @include m.breakpoint(v.$desktop-sm) {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+
+    .container {
+      display: flex;
+      flex-flow: column;
+      row-gap: 80px;
+    }
+  }
+
+  &__certifications {
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+
+  &__faq {
+    margin-bottom: 153px;
+    padding-top: 80px;
+    scroll-margin-top: var(--header-height);
+
+    @include m.breakpoint(v.$desktop-sm) {
+      margin-bottom: 212px;
+      padding-top: 120px;
+    }
+  }
+}

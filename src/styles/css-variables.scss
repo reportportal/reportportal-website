@@ -111,6 +111,13 @@
   --scroll-indicator-line-z-index: -20;
   --scroll-indicator-bullet-z-index: 100;
 
+  /* pricing and other elevated surfaces */
+  --shadow-raised: 0 8px 28px rgb(0 45 55 / 0.12);
+  --shadow-popover: 0 8px 24px rgb(0 45 55 / 0.16);
+  --text-success: #00805a;
+  --bg-success-soft: rgb(0 184 132 / 0.12);
+  --text-accent-purple: #5b3fd6;
+
   /* rest constants */
   --base-spacing: 8px;
   --basic-transition: all 0.3s ease-in-out;

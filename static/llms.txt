@@ -8,6 +8,7 @@
 - [Community](https://reportportal.io/community/): Connect, learn, and collaborate with testing enthusiasts. Join the ReportPortal community.
 - [Features](https://reportportal.io/features/): Explore features for seamless test automation. Rethink end-to-end testing with automated defect triaging and a dynamic QA metrics dashboard.
 - [Installation guide](https://reportportal.io/installation/): Three steps to get started with our test automation dashboard.
+- [Pricing](https://reportportal.io/pricing/): ReportPortal pricing: free open source, the Startup cloud plan from $569 a month, and Enterprise Self-Managed or Dedicated. Unlimited users on every plan.
 - [Quality Engineering Consulting](https://reportportal.io/qe-consulting/): Achieve a product-quality transformation with our outstanding Quality Engineering Consulting.
 - [Test Automation as a Service](https://reportportal.io/test-automation-as-a-service/): Enhance your testing process by utilizing our on-demand automation tools, infrastructure, hardware, and expert resources.
 - [Test Management System — ReportPortal](https://reportportal.io/test-management/): Plan, design, and execute tests inside ReportPortal. A unified Test Management System with Test Case Library, Milestones, Test Plans, and Manual Executions.
@@ -16,6 +17,7 @@
 ## Blog
 
 - [Blog](https://reportportal.io/blog/): Stay informed by reading ReportPortal's updates, news, and technology articles.
+- [AI QA Engineer Skills: Why the QA System Still Matters](https://reportportal.io/blog/ai-qa-engineer-skills-quality-system/): See what employers expect from modern QA engineers and how ReportPortal connects AI-driven testing.
 - [All your test results, one place: smarter reporting across tools](https://reportportal.io/blog/all-your-test-results-one-place-smarter-reporting-across-tools/): Test Reporting: how to analyze results from multiple frameworks in one place with our test reporting tool.
 - [Auto-Analysis feature: best practices](https://reportportal.io/blog/auto-analysis-feature-best-practices/): Learn to optimize test results, streamline testing processes and enhance software quality with our test reporting tool.
 - [Automation testing vs manual testing](https://reportportal.io/blog/automation-testing-vs-manual-testing/): Manual vs. automation testing: key differences, pros. How to optimize your continuous testing with our test automation results dashboard.
@@ -100,11 +102,6 @@
 ## Legal
 
 - [Terms and Conditions](https://reportportal.io/legal/terms/): Review the Terms and Conditions to stay informed about the rules governing the use of our test automation results dashboard.
-
-## Pricing
-
-- [Pricing: SaaS](https://reportportal.io/pricing/saas/): Explore our flexible pricing plans from small teams to global enterprises. Harness the power of our end-to-end testing reporting tool.
-- [Pricing: Service Packages](https://reportportal.io/pricing/service-packages/): Select the pricing plan that best suits your needs and unlock the full potential of our test report dashboard.
 
 ## Sponsorship Program
 

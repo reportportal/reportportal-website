@@ -1,0 +1,249 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__hint,
+  &__footnote {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    color: var(--text-service);
+  }
+
+  // Phones only: two selects pick the columns to compare.
+  &__pickers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      display: none;
+    }
+  }
+
+  &__picker {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 64px 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__picker-label {
+    @include m.font-noto-sans(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    color: var(--text-grey);
+  }
+
+  &__select {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--color-primary-700);
+    border-radius: 6px;
+    padding: 0 8px;
+    background: var(--white);
+    color: var(--text-primary);
+  }
+
+  // Positioned, so the visually hidden cell labels stay inside the scroll area
+  // instead of widening the page.
+  &__scroller {
+    position: relative;
+    border: 1px solid var(--purple-grey);
+    border-radius: 12px;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      overflow-x: auto;
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      overflow-x: visible;
+    }
+  }
+
+  &__table {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    width: 100%;
+
+    // Auto on phones: hidden plan columns then take no width. Fixed from tablet
+    // up, where all columns are visible and should be equal.
+    table-layout: auto;
+    border-collapse: collapse;
+    color: var(--text-primary);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      min-width: 720px;
+      table-layout: fixed;
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      min-width: 0;
+    }
+
+    th,
+    td {
+      border-top: 1px solid var(--purple-grey);
+      padding: 9px 8px;
+      vertical-align: middle;
+      text-align: center;
+      font-weight: inherit;
+    }
+
+    thead th {
+      border-top: 0;
+    }
+
+    // Phones: hide plan columns except the two picked in the selects.
+    [data-col] {
+      display: none;
+
+      @include m.breakpoint(v.$tablet-sm-exact) {
+        display: table-cell;
+      }
+    }
+
+    @for $i from 0 through 3 {
+      &[data-mobile-a='#{$i}'] [data-col='#{$i}'],
+      &[data-mobile-b='#{$i}'] [data-col='#{$i}'] {
+        display: table-cell;
+      }
+    }
+  }
+
+  &__feature-head,
+  &__feature {
+    width: 40%;
+    padding-left: 14px;
+    background: var(--white);
+    text-align: left;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 220px;
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      position: static;
+      width: 25%;
+    }
+  }
+
+  &__table &__feature-head,
+  &__table &__feature {
+    padding-left: 14px;
+    text-align: left;
+  }
+
+  &__feature-head,
+  &__plan-head {
+    @include m.font-poppins(v.$fw-semi-bold);
+
+    background: var(--bg-grey2);
+  }
+
+  &__plan-head {
+    &--active {
+      background: var(--color-primary-100);
+    }
+  }
+
+  &__plan-name,
+  &__plan-deployment {
+    display: block;
+  }
+
+  &__plan-deployment {
+    @include m.font-noto-sans();
+    @include m.font-scale('s-small');
+
+    color: var(--text-service);
+  }
+
+  &__group {
+    @include m.font-noto-sans(v.$fw-bold);
+    @include m.font-scale('s-small');
+
+    background: var(--bg-light-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-grey);
+
+    .pricing-compare__table & {
+      padding-left: 14px;
+      text-align: left;
+    }
+  }
+
+  // The group row spans the whole table; its label stays in view while the
+  // table scrolls sideways on tablets.
+  &__group-label {
+    position: sticky;
+    left: 14px;
+    display: inline-block;
+  }
+
+  &__feature {
+    > span:first-child {
+      margin-right: 8px;
+    }
+  }
+
+  &__premium {
+    @include m.font-noto-sans(v.$fw-bold);
+    @include m.font-scale('s-small');
+
+    display: inline-block;
+    border-radius: 4px;
+    padding: 0 6px;
+    background: var(--color-primary-100);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-800);
+  }
+
+  &__cell {
+    &--active {
+      background: var(--color-primary-100);
+    }
+  }
+
+  &__yes {
+    @include m.font-noto-sans(v.$fw-bold);
+
+    color: var(--text-success);
+  }
+
+  &__no {
+    color: var(--text-light-grey);
+  }
+}

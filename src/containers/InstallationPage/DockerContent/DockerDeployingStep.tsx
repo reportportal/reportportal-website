@@ -56,7 +56,7 @@ export const DockerDeployingStep: FC = () => {
           recommendations, see the full guide:{' '}
           <Link
             className={getBlocksWith('__link')}
-            to={`${DOCUMENTATION_URL}/installation-steps/DeployWithDocker/`}
+            to={`${DOCUMENTATION_URL}/installation-and-deployment/installation-steps/DeployWithDocker/`}
           >
             How to deploy with Docker
           </Link>

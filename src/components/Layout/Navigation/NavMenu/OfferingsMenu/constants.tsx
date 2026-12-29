@@ -10,15 +10,15 @@ import QEConsultingIcon from './icons/qe-consulting.inline.svg';
 export const PRICING_CONFIG = [
   {
     icon: <SaaSIcon />,
-    title: 'SaaS Plans',
-    text: 'We host and support an instance for your organization',
-    link: { title: 'SaaS', url: '/pricing/saas' },
+    title: 'Cloud',
+    text: 'We host and run ReportPortal for you, shared or dedicated',
+    link: { title: 'Cloud', url: '/pricing/#cloud' },
   },
   {
     icon: <ServicePackagesIcon />,
-    title: 'Service Packages',
-    text: 'Self-hosted instance with support from our team',
-    link: { title: 'Service Packages', url: '/pricing/service-packages' },
+    title: 'Self-Managed',
+    text: 'Enterprise license and support for your own installation',
+    link: { title: 'Self-Managed', url: '/pricing/#self-managed' },
   },
   {
     icon: <FreeVersionIcon />,

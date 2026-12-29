@@ -252,7 +252,7 @@ export const FEATURES_FAQ_ITEMS = [
         </p>
         <p>
           See the{' '}
-          <Link to={`${DOCUMENTATION_URL}/terms-and-conditions/PremiumFeatures/`} className="link">
+          <Link to={`${DOCUMENTATION_URL}/premium-features/`} className="link">
             List of features
           </Link>{' '}
           and their description.
@@ -289,7 +289,7 @@ export const FEATURES_FAQ_ITEMS = [
         </p>
         <p>
           On{' '}
-          <Link to="/pricing/saas/" className="link">
+          <Link to="/pricing/" className="link">
             SaaS
           </Link>
           , Business and Enterprise plans get a dedicated instance with a choice of deployment

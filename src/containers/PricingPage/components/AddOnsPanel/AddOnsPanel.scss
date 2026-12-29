@@ -1,0 +1,99 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-add-ons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 15px;
+  padding: 24px 20px;
+  background: var(--bg-grey2);
+
+  @include m.breakpoint(v.$tablet-sm-exact) {
+    padding: 24px;
+  }
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__description,
+  &__footnote {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    margin: 0;
+    color: var(--text-grey);
+  }
+
+  &__footnote {
+    @include m.font-scale('x-small');
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  &__item {
+    border: 1px solid var(--purple-grey);
+    border-radius: 10px;
+    background: var(--white);
+
+    &[open] {
+      border-color: var(--color-primary-700);
+    }
+  }
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    min-height: 48px;
+    padding: 12px 14px;
+    list-style: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      border-radius: 10px;
+      outline: 2px solid var(--color-primary-500);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__name {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('small');
+
+    color: var(--text-primary);
+  }
+
+  &__price {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    white-space: nowrap;
+    color: var(--text-grey);
+  }
+
+  &__text {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    padding: 0 14px 12px;
+    color: var(--text-grey);
+  }
+}

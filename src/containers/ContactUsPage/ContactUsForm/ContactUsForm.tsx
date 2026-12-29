@@ -34,7 +34,7 @@ import {
   CUSTOM_TEXT_SOURCE,
   GENERAL_LEAD_SOURCE,
   CUSTOM_TEXT_LEAD_SOURCE,
-  CTA_SOURCE_OVERRIDES,
+  getCtaSourceOverride,
 } from './constants';
 import ArrowIcon from '../../../svg/arrow.inline.svg';
 
@@ -86,7 +86,7 @@ export const ContactUsForm = ({ title, options, isDiscussFieldShown }) => {
           window.location.pathname.includes(CONTACT_US_GENERAL_PATH)
         ) {
           const cta = new URLSearchParams(window.location.search).get('cta');
-          const ctaOverride = cta ? CTA_SOURCE_OVERRIDES[cta] : undefined;
+          const ctaOverride = cta ? getCtaSourceOverride(cta) : undefined;
           const hasCustomText = Boolean(reasonOther?.trim());
           const matchesCtaReason =
             Boolean(ctaOverride?.reason) && values.reason === ctaOverride?.reason;

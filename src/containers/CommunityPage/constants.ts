@@ -42,7 +42,7 @@ export const DOCUMENTATION_CARDS = [
     itemTitle: 'Installation guides',
     description:
       'Your roadmap to successfully setting up ReportPortal. Learn how to install, configure, and optimize our platform for your specific needs.',
-    link: `${DOCUMENTATION_URL}/installation-steps/`,
+    link: `${DOCUMENTATION_URL}/installation-and-deployment/installation-steps/`,
     linkText: 'Open in Documentation',
     icon: installationGuideSvg,
     iconColor: 'var(--graphics-blue)',
@@ -51,7 +51,7 @@ export const DOCUMENTATION_CARDS = [
     itemTitle: 'Developer’s guide',
     description:
       "In-depth documentation tailored to developers, offering insights into ReportPortal's architecture, APIs, and customization options to maximize its potential.",
-    link: `${DOCUMENTATION_URL}/developers-guides/`,
+    link: `${DOCUMENTATION_URL}/developers-and-api/`,
     linkText: 'Open in Documentation',
     icon: developerGuideSvg,
     iconColor: 'var(--graphics-orange)',

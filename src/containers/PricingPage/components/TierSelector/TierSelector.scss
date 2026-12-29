@@ -1,0 +1,91 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-tier-selector {
+  margin: 0;
+  border: 0;
+  padding: 0;
+
+  &__legend {
+    @include m.font-noto-sans(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--text-grey);
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  &__option {
+    position: relative;
+    display: block;
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  &__label {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--color-primary-700);
+    border-radius: 6px;
+    padding: 0 4px;
+    background: var(--white);
+    transition: var(--basic-transition);
+    text-align: center;
+    color: var(--color-primary-700);
+    cursor: pointer;
+
+    @include m.breakpoint(v.$desktop-sm) {
+      min-height: 36px;
+    }
+  }
+
+  // Phones show "1M", wider screens "Up to 1M". Screen readers always hear the
+  // full label.
+  &__label-short {
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      display: none;
+    }
+  }
+
+  &__label-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+
+  &__input:checked + &__label {
+    background: var(--color-primary-700);
+    color: var(--white);
+  }
+
+  &__input:focus-visible + &__label {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}

@@ -67,7 +67,7 @@ export const OfferPageWrapper: FC<OfferPageWrapperProps> = ({
   faqLink,
   isScaleShifted = false,
 }) => {
-  const { buttons } = usePricingHeroProps(page);
+  const { buttons } = usePricingHeroProps();
   const [cardsRef, areCardsInView] = useInView();
   const utilizationRef = useRef<HTMLDivElement>(null);
   const isAnimationEnabled = useAnimationEnabledForSiblingRoutes();
