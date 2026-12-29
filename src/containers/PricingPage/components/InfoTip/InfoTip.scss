@@ -1,0 +1,107 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-tip {
+  position: relative;
+
+  // Tablet and desktop: a floating panel. A click or tap opens and closes it;
+  // with a mouse, hovering also shows it. No hover rule on touch screens, where
+  // a tap would leave the panel stuck open.
+  @include m.breakpoint(v.$tablet-sm-exact) {
+    @media (hover: hover) {
+      &:hover &__panel {
+        display: block;
+      }
+    }
+
+    &__panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: var(--z-index);
+      width: 300px;
+      margin-top: 8px;
+      box-shadow: var(--shadow-popover);
+
+      // Keeps the panel open while the pointer crosses the gap to it.
+      &::before {
+        position: absolute;
+        top: -10px;
+        right: 0;
+        left: 0;
+        height: 10px;
+        content: '';
+      }
+    }
+  }
+
+  &__term {
+    @include m.font-noto-sans();
+
+    display: inline;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px dashed var(--color-primary-700);
+    padding: 0;
+    background: none;
+    color: var(--color-primary-700);
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+
+  // Mobile: the list opens inline under the line, after a tap.
+  &__panel {
+    @include m.font-scale('x-small');
+
+    display: none;
+    margin-top: 8px;
+    border: 1px solid var(--purple-grey);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--white);
+    color: var(--text-primary);
+  }
+
+  &--open &__panel {
+    display: block;
+  }
+
+  &__title {
+    @include m.font-noto-sans(v.$fw-semi-bold);
+
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__value {
+    flex: none;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--text-service);
+
+    &--included {
+      color: var(--text-success);
+    }
+  }
+
+  &__footnote {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-grey);
+
+    a {
+      color: var(--color-primary-700);
+    }
+  }
+}

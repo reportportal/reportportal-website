@@ -12,11 +12,15 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const STATIC_DIR = path.join(ROOT, 'static');
 
+const PRICING_LAUNCH = require('../src/data/pricing/launch.json');
+
 const EXCLUDE_PREFIXES = [
   '/404',
   '/dev-404-page',
   '/contact-us/',
   '/offline-plugin-app-shell-fallback',
+  // The pricing page stays out until launch; see src/data/pricing/launch.json.
+  ...(PRICING_LAUNCH.isPublic ? [] : ['/pricing/']),
 ];
 
 const SECTION_ORDER_HINT = ['', 'blog', 'case-studies'];

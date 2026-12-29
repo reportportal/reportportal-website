@@ -1,0 +1,197 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-services {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      @include m.font-scale('x4-medium');
+    }
+  }
+
+  &__contact {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('small');
+
+    color: var(--color-primary-700);
+  }
+
+  &__label {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-grey);
+  }
+
+  &__included {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--bg-grey2);
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      padding: 16px 20px;
+    }
+  }
+
+  &__included-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__included-item {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--white);
+    color: var(--text-primary);
+  }
+
+  &__included-plan {
+    @include m.font-poppins(v.$fw-semi-bold);
+  }
+
+  &__included-details {
+    @include m.font-scale('x-small');
+
+    color: var(--text-service);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @include m.breakpoint(v.$desktop-sm) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid var(--purple-grey);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__name {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('base');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__kind {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('s-small');
+
+    border-radius: 10px;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    &--yearly {
+      background: var(--color-primary-100);
+      color: var(--color-primary-800);
+    }
+
+    &--hourly {
+      background: var(--accent-purple-bg);
+      color: var(--text-accent-purple);
+    }
+
+    &--fixed {
+      background: var(--bg-success-soft);
+      color: var(--text-success);
+    }
+
+    &--quote {
+      background: var(--bg-grey2);
+      color: var(--text-primary);
+    }
+  }
+
+  &__description {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    flex-grow: 1;
+    margin: 0;
+    color: var(--text-grey);
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 4px 0 0;
+  }
+
+  &__amount {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('medium');
+
+    color: var(--text-primary);
+  }
+
+  &__period,
+  &__note,
+  &__footnote {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    color: var(--text-service);
+  }
+}

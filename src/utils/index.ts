@@ -14,3 +14,4 @@ export * from './formatTextFromContentfulWithLineBreaks';
 export * from './isSameParentRoute';
 export * from './trafficAttribution';
 export * from './types';
+export * from './analytics';

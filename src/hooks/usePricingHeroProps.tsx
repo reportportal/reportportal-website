@@ -1,24 +1,9 @@
 import React from 'react';
 import { useToggle } from 'ahooks';
 
-import CloudIcon from '../containers/SassPage/icons/cloud-icon.inline.svg';
-import ServicePackagesIcon from '../containers/SassPage/icons/service-packages-icon.inline.svg';
 import D4jIcon from '../containers/AcceleratorsPage/icons/d4j.inline.svg';
 import HelleniumIcon from '../containers/AcceleratorsPage/icons/hellenium.inline.svg';
 import QaIcon from '../containers/AcceleratorsPage/icons/qa.inline.svg';
-
-const pricingButtons = [
-  {
-    text: 'SaaS Plans',
-    icon: <CloudIcon />,
-    linkTo: '/pricing/saas',
-  },
-  {
-    text: 'Service Packages',
-    icon: <ServicePackagesIcon />,
-    linkTo: '/pricing/service-packages',
-  },
-];
 
 export const acceleratorsButtons = [
   {
@@ -38,12 +23,12 @@ export const acceleratorsButtons = [
   },
 ];
 
-export const usePricingHeroProps = (page: string) => {
+export const usePricingHeroProps = () => {
   const [isYearlyPlanType, { toggle: togglePlanType }] = useToggle(true);
 
   return {
     isYearlyPlanType,
-    buttons: page === 'pricing' ? pricingButtons : acceleratorsButtons,
+    buttons: acceleratorsButtons,
     togglePlanType,
   };
 };

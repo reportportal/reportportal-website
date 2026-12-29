@@ -1,0 +1,75 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  &__card {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--purple-grey);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: var(--white);
+    transition: var(--basic-transition);
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-primary-500);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+
+    &--active {
+      border-color: var(--color-primary-700);
+    }
+  }
+
+  &__name {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('base');
+  }
+
+  &__footnote {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    color: var(--text-service);
+  }
+}

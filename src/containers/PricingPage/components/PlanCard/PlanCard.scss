@@ -1,0 +1,169 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--purple-grey);
+  border-radius: 15px;
+  padding: 24px 20px;
+  background: var(--white);
+
+  @include m.breakpoint(v.$tablet-sm-exact) {
+    padding: 24px;
+  }
+
+  &--highlighted {
+    border-color: var(--color-primary-700);
+  }
+
+  &__name {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__description {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    margin: 0;
+    color: var(--text-grey);
+
+    // Keeps prices and buttons aligned across cards in a row.
+    @include m.breakpoint(v.$tablet-sm-exact) {
+      min-height: 48px;
+    }
+  }
+
+  &__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  &__amount {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('large');
+
+    color: var(--text-primary);
+  }
+
+  &__period {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    color: var(--text-service);
+  }
+
+  &__volume {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 0;
+    color: var(--text-service);
+  }
+
+  &__cta {
+    width: 100%;
+    margin-top: 4px;
+
+    &.btn--large {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    // Same height as the outlined buttons next to it.
+    &.btn--primary {
+      border: 2px solid transparent;
+    }
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--purple-grey);
+    padding-top: 14px;
+  }
+
+  &__features-title {
+    @include m.font-noto-sans(v.$fw-semi-bold);
+    @include m.font-scale('small');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    display: flex;
+    gap: 8px;
+    color: var(--text-primary);
+  }
+
+  &__check {
+    flex: none;
+    margin-top: 4px;
+    color: var(--text-success);
+  }
+
+  &__certifications {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: auto;
+    border-top: 1px solid var(--purple-grey);
+    padding-top: 12px;
+  }
+
+  &__badges {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__badge {
+    opacity: 0.6;
+    transition: var(--basic-transition);
+    filter: grayscale(1);
+
+    &:hover {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  &__certifications-text {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    flex: 1 1 140px;
+    color: var(--text-service);
+  }
+
+  &__certifications-link {
+    @include m.font-noto-sans(v.$fw-semi-bold);
+    @include m.font-scale('x-small');
+
+    white-space: nowrap;
+    color: var(--color-primary-700);
+  }
+}
