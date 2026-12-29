@@ -27,6 +27,11 @@
           "description": "Three steps to get started with our test automation dashboard."
         },
         {
+          "title": "Pricing",
+          "url": "https://reportportal.io/pricing/",
+          "description": "ReportPortal pricing: free open source, the Startup cloud plan from $569 a month, and Enterprise Self-Managed or Dedicated. Unlimited users on every plan."
+        },
+        {
           "title": "Quality Engineering Consulting",
           "url": "https://reportportal.io/qe-consulting/",
           "description": "Achieve a product-quality transformation with our outstanding Quality Engineering Consulting."
@@ -55,6 +60,11 @@
           "title": "Blog",
           "url": "https://reportportal.io/blog/",
           "description": "Stay informed by reading ReportPortal's updates, news, and technology articles."
+        },
+        {
+          "title": "AI QA Engineer Skills: Why the QA System Still Matters",
+          "url": "https://reportportal.io/blog/ai-qa-engineer-skills-quality-system/",
+          "description": "See what employers expect from modern QA engineers and how ReportPortal connects AI-driven testing."
         },
         {
           "title": "All your test results, one place: smarter reporting across tools",
