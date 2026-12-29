@@ -1,0 +1,61 @@
+@use 'src/styles/mixins' as m;
+@use 'src/styles/variables' as v;
+
+.pricing-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 15px;
+  padding: 24px 20px;
+  background: var(--bg-grey2);
+
+  @include m.breakpoint(v.$tablet-sm-exact) {
+    padding: 24px;
+  }
+
+  &__title {
+    @include m.font-poppins(v.$fw-bold);
+    @include m.font-scale('x3-medium');
+
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__description {
+    @include m.font-noto-sans();
+    @include m.font-scale('small');
+
+    margin: 0;
+    color: var(--text-grey);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 4px 0 0;
+  }
+
+  &__item {
+    border: 1px solid var(--purple-grey);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--white);
+  }
+
+  &__item-title {
+    @include m.font-poppins(v.$fw-semi-bold);
+    @include m.font-scale('small');
+
+    color: var(--text-primary);
+  }
+
+  &__item-text {
+    @include m.font-noto-sans();
+    @include m.font-scale('x-small');
+
+    margin: 4px 0 0;
+    color: var(--text-grey);
+  }
+}

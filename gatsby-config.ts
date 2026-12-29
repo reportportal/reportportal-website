@@ -1,5 +1,7 @@
 import { GatsbyConfig } from 'gatsby';
 
+import PRICING_LAUNCH from './src/data/pricing/launch.json';
+
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
@@ -82,6 +84,8 @@ const config: GatsbyConfig = {
           '/contact-us/d4j/**',
           '/contact-us/hlm/**',
           '/illustrations/**',
+          // The pricing page stays out until launch; see src/data/pricing/launch.json.
+          ...(PRICING_LAUNCH.isPublic ? [] : ['/pricing/']),
         ],
         query: `{
           site {

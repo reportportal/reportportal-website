@@ -197,7 +197,6 @@ interface ContactUsQuery {
 }
 
 const acceleratorsTemplatesPath = './src/templates/accelerators';
-const pricingTemplatesPath = './src/templates/pricing';
 const sponsorsTemplatesPath = './src/templates/sponsorship-program';
 
 export const onCreateBabelConfig: GatsbyNode['onCreateBabelConfig'] = ({ actions }) => {
@@ -389,15 +388,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ graphql, actions,
     createPage({
       path: `/accelerators/${key}/`,
       component: path.resolve(path.join(acceleratorsTemplatesPath, file)),
-    });
-  });
-
-  fs.readdirSync(pricingTemplatesPath).forEach(file => {
-    const key = path.basename(file, '.tsx');
-
-    createPage({
-      path: `/pricing/${key}/`,
-      component: path.resolve(path.join(pricingTemplatesPath, file)),
     });
   });
 

@@ -101,11 +101,6 @@
 
 - [Terms and Conditions](https://reportportal.io/legal/terms/): Review the Terms and Conditions to stay informed about the rules governing the use of our test automation results dashboard.
 
-## Pricing
-
-- [Pricing: SaaS](https://reportportal.io/pricing/saas/): Explore our flexible pricing plans from small teams to global enterprises. Harness the power of our end-to-end testing reporting tool.
-- [Pricing: Service Packages](https://reportportal.io/pricing/service-packages/): Select the pricing plan that best suits your needs and unlock the full potential of our test report dashboard.
-
 ## Sponsorship Program
 
 - [Business sponsorship program](https://reportportal.io/sponsorship-program/business/): Boost brand visibility, enhance your tech influence, and shape the future of end to end testing reporting tools by sponsoring ReportPortal.

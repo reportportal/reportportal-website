@@ -104,15 +104,10 @@ export const SEO_DATA = {
     description:
       'Optimize your testing costs with our on-demand software, hardware, and expert resources.',
   },
-  saas: {
-    title: 'Pricing: SaaS',
+  pricing: {
+    title: 'Pricing',
     description:
-      'Explore our flexible pricing plans from small teams to global enterprises. Harness the power of our end-to-end testing reporting tool.',
-  },
-  servicePackages: {
-    title: 'Pricing: Service Packages',
-    description:
-      'Select the pricing plan that best suits your needs and unlock the full potential of our test report dashboard.',
+      'ReportPortal pricing: free open source, the Startup cloud plan from $569 a month, and Enterprise Self-Managed or Dedicated. Unlimited users on every plan.',
   },
   qasp: {
     title: 'Pricing for accelerators: QaSpace',

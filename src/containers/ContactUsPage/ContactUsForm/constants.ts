@@ -94,3 +94,47 @@ export const CTA_SOURCE_OVERRIDES: Record<string, CtaSourceOverride> = {
     keepCtaSource: true,
   },
 };
+
+// Single /pricing/ page CTAs (Website CTA mapping, pricing relaunch rows).
+// Keys are prefixes: Enterprise CTA ids end with the selected tier, e.g.
+// `pricing_dedicated_enterprise_5m`; the tier stays readable in `formLink`.
+export const PRICING_CTA_SOURCE_OVERRIDES: Record<string, CtaSourceOverride> = {
+  pricing_cloud_startup: {
+    reason: 'free_trial',
+    source: 'Landing page / Pricing / Cloud / Startup / Button "Start 30-day free trial"',
+    keepCtaSource: true,
+  },
+  pricing_self_managed_enterprise: {
+    reason: 'pricing',
+    source: 'Landing page / Pricing / Self-Managed / Enterprise / Button "Talk to sales"',
+    keepCtaSource: true,
+  },
+  pricing_dedicated_enterprise: {
+    reason: 'pricing',
+    source: 'Landing page / Pricing / Dedicated / Enterprise / Button "Talk to sales"',
+    keepCtaSource: true,
+  },
+  pricing_services: {
+    reason: 'pricing',
+    source: 'Landing page / Pricing / Services',
+    keepCtaSource: true,
+  },
+  pricing_questions: {
+    reason: 'pricing',
+    source: 'Landing page / Pricing / Not sure which plan fits',
+    keepCtaSource: true,
+  },
+};
+
+/** Exact CTA id first, then the longest pricing prefix (`<prefix>_<suffix>`). */
+export const getCtaSourceOverride = (cta: string): CtaSourceOverride | undefined => {
+  if (CTA_SOURCE_OVERRIDES[cta]) {
+    return CTA_SOURCE_OVERRIDES[cta];
+  }
+
+  const prefix = Object.keys(PRICING_CTA_SOURCE_OVERRIDES)
+    .filter(key => cta === key || cta.startsWith(`${key}_`))
+    .sort((a, b) => b.length - a.length)[0];
+
+  return prefix ? PRICING_CTA_SOURCE_OVERRIDES[prefix] : undefined;
+};

@@ -449,21 +449,6 @@
       ]
     },
     {
-      "title": "Pricing",
-      "pages": [
-        {
-          "title": "Pricing: SaaS",
-          "url": "https://reportportal.io/pricing/saas/",
-          "description": "Explore our flexible pricing plans from small teams to global enterprises. Harness the power of our end-to-end testing reporting tool."
-        },
-        {
-          "title": "Pricing: Service Packages",
-          "url": "https://reportportal.io/pricing/service-packages/",
-          "description": "Select the pricing plan that best suits your needs and unlock the full potential of our test report dashboard."
-        }
-      ]
-    },
-    {
       "title": "Sponsorship Program",
       "pages": [
         {

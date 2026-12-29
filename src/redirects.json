@@ -1,7 +1,37 @@
 [
   {
+    "source": "/pricing/saas/",
+    "target": "/pricing/#cloud",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/saas",
+    "target": "/pricing/#cloud",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/service-packages/",
+    "target": "/pricing/",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/service-packages",
+    "target": "/pricing/",
+    "status": "301"
+  },
+  {
     "source": "/pricing/on-premises/",
-    "target": "/pricing/service-packages/",
+    "target": "/pricing/#self-managed",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/on-premises",
+    "target": "/pricing/#self-managed",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/plans/",
+    "target": "/pricing/",
     "status": "301"
   },
   {
@@ -2385,11 +2415,6 @@
     "status": "301"
   },
   {
-    "source": "/pricing/",
-    "target": "/pricing/service-packages/",
-    "status": "301"
-  },
-  {
     "source": "/docs/external-integrations/MCPServer/",
     "target": "/docs/integrations/ai-agents/MCPServer/",
     "status": "301"
@@ -2448,11 +2473,6 @@
     "source": "/docs/work-with-reports/LaunchesTestItemsAttributes/",
     "target": "/docs/working-with-test-results/AutomatedAndAgenticLaunchTestItemAttributes/",
     "status": "301"
-  },
-  {
-    "source": "/pricing/saas",
-    "status": "301",
-    "target": "/pricing/saas/"
   },
   {
     "source": "/docs/log-data-in-reportportal/HowToReportAttributesToReportPortal/",
