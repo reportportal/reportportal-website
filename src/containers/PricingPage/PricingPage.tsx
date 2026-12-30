@@ -19,6 +19,7 @@ import { NotesCard } from './components/NotesCard';
 import { ServicesSection } from './components/ServicesSection';
 import { DeploymentChooser } from './components/DeploymentChooser';
 import { CompareTable } from './components/CompareTable';
+import { AskAiSection } from './components/AskAiSection';
 import { InlineText } from './components/InlineText';
 
 import './PricingPage.scss';
@@ -234,6 +235,9 @@ export const PricingPage: FC<PricingPageProps> = ({ hash }) => {
       </div>
       <div className={classNames('container', getBlocksWith('__section'))}>
         <CompareTable activeTab={activeTab} />
+      </div>
+      <div className={classNames('container', getBlocksWith('__section'))}>
+        <AskAiSection />
       </div>
       <div className={getBlocksWith('__trust')}>
         <div className="container">
