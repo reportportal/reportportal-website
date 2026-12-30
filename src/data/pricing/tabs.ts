@@ -52,6 +52,16 @@ const SERVICES = {
     price: '$7,500',
     period: 'once',
   } as Service,
+  /** Quick Start on Dedicated: the instance itself is set up as part of the plan. */
+  quickStartDedicated: {
+    id: 'quick-start',
+    name: 'Quick Start',
+    kind: 'fixed',
+    description:
+      'Onboarding for your team: SSO and SCIM with your identity provider, test framework agents, first dashboards and Quality Gates. Your instance itself is set up as part of the plan.',
+    price: '$7,500',
+    period: 'once',
+  } as Service,
   migrationTo: (destination: string): Service => ({
     id: 'migration',
     name: 'Migration',
@@ -358,7 +368,7 @@ const DEDICATED_TAB: PricingTab = {
     items: [
       SERVICES.premiumSupport(),
       SERVICES.engineeringHours,
-      SERVICES.quickStart,
+      SERVICES.quickStartDedicated,
       SERVICES.migrationTo('your dedicated instance'),
       SERVICES.customDevelopment,
     ],
