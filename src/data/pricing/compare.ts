@@ -81,18 +81,18 @@ export const COMPARE_GROUPS: CompareGroup[] = [
     rows: [
       {
         name: 'Included support',
-        values: ['Community', 'Standard', 'Standard at 1M, Priority from 5M', 'Priority'],
+        values: ['Community', 'Standard', 'Standard on 1M, Priority on 5M and up', 'Priority'],
       },
       {
         name: 'First response',
-        values: ['—', '2 business days', '2 days at 1M, 1 day from 5M', '1 business day'],
+        values: ['—', '2 business days', '2 days on 1M, 1 day on 5M and up', '1 business day'],
       },
       {
         name: 'Critical issues',
-        values: ['—', '2 business days', '4 business hours from 5M', '4 business hours'],
+        values: ['—', '2 business days', '4 business hours on 5M and up', '4 business hours'],
       },
       { name: 'Support contacts', values: ['—', '1', '2 / 4 / 6 by tier', '2 / 4 / 6 by tier'] },
-      { name: 'Quarterly review', values: [false, false, 'From 20M', 'From 20M'] },
+      { name: 'Quarterly review', values: [false, false, 'On 20M and up', 'On 20M and up'] },
       { name: 'Premium Support, $15,000 / yr', values: [false, false, 'Add-on', 'Add-on'] },
       { name: 'Managed Service, $60,000 / yr', values: [false, false, 'Add-on', false] },
     ],
