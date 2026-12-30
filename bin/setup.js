@@ -3,9 +3,12 @@ const path = require('node:path');
 const { writeFileSync } = require('node:fs');
 
 const spaceImport = require('contentful-import');
-const inquirer = require('inquirer');
+// inquirer 9+ is ESM only; Node 22 require() returns the module namespace
+const inquirerModule = require('inquirer');
 const chalk = require('chalk');
 const argv = require('yargs-parser')(process.argv.slice(2));
+
+const inquirer = inquirerModule.default || inquirerModule;
 
 const exportFile = require('../contentful/export.json');
 
