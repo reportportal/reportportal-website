@@ -157,7 +157,7 @@ const CLOUD_TAB: PricingTab = {
       SERVICES.customDevelopment,
     ],
     footnote:
-      'No Managed Service here: on ReportPortal.io we already run everything for you. Premium Support comes with Enterprise plans.',
+      'No Managed Service here: on ReportPortal.io we already run everything for you. Premium Support is an add-on for Enterprise plans.',
   },
 };
 
@@ -211,7 +211,8 @@ const SELF_MANAGED_TAB: PricingTab = {
           tiered: {
             '1m': 'Standard support: first response within 2 business days',
             '5m': 'Priority support: first response within 1 business day',
-            '20m': 'Priority support: 1 business day, plus a quarterly review',
+            '20m':
+              'Priority support: first response within 1 business day, plus a quarterly review',
             custom: 'Priority support, terms tailored to your contract',
           },
         },
@@ -231,8 +232,9 @@ const SELF_MANAGED_TAB: PricingTab = {
       { plan: 'Community', level: 'Open-source community', details: 'You run it' },
       {
         plan: 'Enterprise Self-Managed',
-        level: 'Standard up to 1M, Priority from 5M',
-        details: 'Critical issues within 4 business hours from 5M · quarterly review from 20M',
+        level: 'Standard on the 1M tier, Priority on 5M and up',
+        details:
+          'Critical issues within 4 business hours on 5M and up · quarterly review on 20M and up',
       },
     ],
     items: [
@@ -350,7 +352,7 @@ const DEDICATED_TAB: PricingTab = {
         plan: 'Enterprise Dedicated',
         level: 'Priority support',
         details:
-          'Reply within 1 business day, critical issues within 4 business hours · quarterly review from 20M · 99.9% target',
+          'Reply within 1 business day, critical issues within 4 business hours · quarterly review on 20M and up · 99.9% target',
       },
     ],
     items: [
