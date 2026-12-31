@@ -67,9 +67,15 @@ export const AskAiSection: FC = () => {
 
   return (
     <section className={getBlocksWith()} aria-labelledby="pricing-ask-ai-title">
-      <h2 id="pricing-ask-ai-title" className={getBlocksWith('__title')}>
-        Ask your AI agent which plan fits
-      </h2>
+      <div className={getBlocksWith('__header')}>
+        <h2 id="pricing-ask-ai-title" className={getBlocksWith('__title')}>
+          Ask your AI agent which plan fits
+        </h2>
+        <p className={getBlocksWith('__note')}>
+          AI can make mistakes. Estimates use list prices; sales confirms the final price. Not
+          affiliated with these AI providers.
+        </p>
+      </div>
       <div className={getBlocksWith('__columns')}>
         <div className={getBlocksWith('__card')}>
           <h3 className={getBlocksWith('__card-title')}>In your chat assistant</h3>
@@ -177,10 +183,6 @@ export const AskAiSection: FC = () => {
           <p className={getBlocksWith('__hint')}>Then ask: “Which ReportPortal plan fits us?”</p>
         </div>
       </div>
-      <p className={getBlocksWith('__note')}>
-        AI can make mistakes. Estimates use list prices; sales confirms the final price. Not
-        affiliated with these AI providers.
-      </p>
       <p className={getBlocksWith('__status')} role="status" aria-live="polite">
         {status}
       </p>

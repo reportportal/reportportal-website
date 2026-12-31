@@ -234,10 +234,10 @@ export const PricingPage: FC<PricingPageProps> = ({ hash }) => {
         />
       </div>
       <div className={classNames('container', getBlocksWith('__section'))}>
-        <CompareTable activeTab={activeTab} />
+        <AskAiSection />
       </div>
       <div className={classNames('container', getBlocksWith('__section'))}>
-        <AskAiSection />
+        <CompareTable activeTab={activeTab} />
       </div>
       <div className={getBlocksWith('__trust')}>
         <div className="container">

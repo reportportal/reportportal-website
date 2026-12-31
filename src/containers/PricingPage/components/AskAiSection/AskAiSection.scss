@@ -2,9 +2,23 @@
 @use 'src/styles/variables' as v;
 
 .pricing-ask-ai {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @include m.breakpoint(v.$desktop-sm) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+  }
 
   &__title {
     @include m.font-poppins(v.$fw-bold);
@@ -31,15 +45,15 @@
   &__card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     min-width: 0;
     border: 1px solid var(--purple-grey);
     border-radius: 15px;
-    padding: 24px 20px;
+    padding: 16px;
     background: var(--white);
 
     @include m.breakpoint(v.$tablet-sm-exact) {
-      padding: 24px;
+      padding: 20px;
     }
 
     &--dark {
@@ -81,7 +95,7 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: 48px;
+    min-height: 44px;
     border: 1px solid var(--purple-grey);
     border-radius: 10px;
     padding: 0 14px;
@@ -150,7 +164,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
+    min-height: 36px;
     border: 1px solid var(--surface-dark-border);
     border-radius: 8px;
     padding: 0 12px;
@@ -176,7 +190,7 @@
     align-items: flex-start;
     gap: 12px;
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 10px 14px;
     background: var(--surface-dark-elevated);
   }
 
@@ -224,14 +238,21 @@
 
     margin: 0;
     color: var(--text-service);
+
+    @include m.breakpoint(v.$desktop-sm) {
+      max-width: 420px;
+      text-align: right;
+    }
   }
 
   &__status {
     @include m.font-noto-sans(v.$fw-semi-bold);
     @include m.font-scale('small');
 
-    min-height: 1.5em;
-    margin: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin: 4px 0 0;
     color: var(--color-primary-700);
   }
 }
