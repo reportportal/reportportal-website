@@ -19,6 +19,7 @@ import { NotesCard } from './components/NotesCard';
 import { ServicesSection } from './components/ServicesSection';
 import { DeploymentChooser } from './components/DeploymentChooser';
 import { CompareTable } from './components/CompareTable';
+import { AskAiSection } from './components/AskAiSection';
 import { InlineText } from './components/InlineText';
 
 import './PricingPage.scss';
@@ -231,6 +232,9 @@ export const PricingPage: FC<PricingPageProps> = ({ hash }) => {
             scrollToId('pricing-tabs');
           }}
         />
+      </div>
+      <div className={classNames('container', getBlocksWith('__section'))}>
+        <AskAiSection />
       </div>
       <div className={classNames('container', getBlocksWith('__section'))}>
         <CompareTable activeTab={activeTab} />
